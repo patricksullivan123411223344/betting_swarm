@@ -1,0 +1,4 @@
+"""
+Opponent defense rating agent.
+
+"""

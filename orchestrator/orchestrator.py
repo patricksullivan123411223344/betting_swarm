@@ -1,0 +1,4 @@
+"""
+Signal aggregation + confidence scoring
+
+"""

@@ -1,0 +1,4 @@
+"""
+Kelly criterion bet sizing 
+
+"""
