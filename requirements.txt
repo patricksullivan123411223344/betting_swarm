@@ -1,0 +1,9 @@
+pandas
+xgboost
+ollama
+requests
+sqlite3
+scikit-learn
+python-dotenv
+schedule
+pytest
