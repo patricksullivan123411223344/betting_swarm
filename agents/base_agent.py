@@ -1,10 +1,19 @@
 """
 Shared interface that all agents will inherit.
+Agents will take in a PlayerGameContext object and output an AgentSignal object.
+
+All data classes that feed into PlayerGameContext are stored in here including:
+- PlayerGameContext
+- PropMarket
+- MatchupData
+- NewsData
+- PlayerRecentGame
 
 """
 from dataclasses import dataclass, field
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from typing import Literal, Optional, List
+import math
 
 PropType = Literal["points", "rebounds", "assists"]
 Confidence = Literal["low", "medium", "high"]
@@ -18,6 +27,13 @@ class BaseAgent:
     def analyze(self, context: PlayerGameContext) -> AgentSignal:
         raise NotImplementedError("Subclasses must implement this method")
     
+    def is_data_fresh(self, fetched_at: datetime | None) -> bool:
+        if fetched_at is None:
+            return False
+        
+        ttl_minutes = self.config.get("DATA_TTL_MINUTES", 60)
+        return datetime.now() - fetched_at <= timedelta(minutes=ttl_minutes)
+
 @dataclass
 class AgentSignal:
     agent_name: str
